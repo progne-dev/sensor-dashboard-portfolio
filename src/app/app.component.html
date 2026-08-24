@@ -1,0 +1,13 @@
+<main>
+  <header>
+    <h1>Sensor Stream</h1>
+    <p>Live simulated readings, updating every 2 seconds.</p>
+  </header>
+
+  <div class="grid" *ngIf="sensorService.readings$ | async as readings">
+    <app-sensor-card
+      *ngFor="let reading of readings"
+      [reading]="reading"
+    ></app-sensor-card>
+  </div>
+</main>

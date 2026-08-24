@@ -1,0 +1,21 @@
+<div class="card" [class.alert]="isAlert">
+  <div class="card-header">
+    <span class="name">{{ reading.name }}</span>
+    <span class="badge" *ngIf="isAlert">Out of range</span>
+  </div>
+
+  <div class="value-row">
+    <span class="value">{{ reading.value }}</span>
+    <span class="unit">{{ reading.unit }}</span>
+  </div>
+
+  <div class="range-bar">
+    <div class="range-bar-fill"></div>
+    <div class="range-marker" [style.left.%]="percentInRange"></div>
+  </div>
+
+  <div class="range-labels">
+    <span>{{ reading.normalMin }}</span>
+    <span>{{ reading.normalMax }}</span>
+  </div>
+</div>
